@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Warm stone circular monogram medallion inside 66dp safe zone -->
+    <path
+        android:fillColor="#F6F6F4"
+        android:pathData="M54,27 A27,27 0 1,0 54,81 A27,27 0 1,0 54,27 Z" />
+    <!-- Bold geometric B monogram in deep charcoal -->
+    <path
+        android:fillColor="#1B1B1A"
+        android:fillType="evenOdd"
+        android:pathData="M42,38 H56.5 C61.8,38 65.5,41.2 65.5,45.8 C65.5,49.1 63.6,51.6 60.5,52.8 C64.4,53.9 67,57 67,61.2 C67,66.4 62.9,70 57,70 H42 Z M48.8,43.6 V50.6 H55.6 C57.8,50.6 59.1,49.3 59.1,47.1 C59.1,44.9 57.8,43.6 55.6,43.6 Z M48.8,55.8 V64.4 H56.4 C58.9,64.4 60.4,62.9 60.4,60.1 C60.4,57.3 58.9,55.8 56.4,55.8 Z" />
+    <!-- Signature sage accent dot -->
+    <path
+        android:fillColor="#4F7A68"
+        android:pathData="M73,67 A6,6 0 1,0 73,79 A6,6 0 1,0 73,67 Z" />
+</vector>

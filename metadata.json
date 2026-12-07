@@ -1,0 +1,6 @@
+{
+  "name": "Bluebratz Expenses",
+  "description": "A calm personal and household tracker for expenses, income, and net worth with local backup, CSV/JSON restore, and 4-digit PIN lock.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">Bluebratz Expenses</string>
+    <string name="brand_primary">Bluebratz</string>
+    <string name="brand_secondary">Expenses</string>
+    <string name="brand_monogram">B</string>
+    <string name="tagline">A calm place for your money.</string>
+
+    <string name="label_month_and_year">MONTH &amp; YEAR</string>
+    <string name="cd_select_month">Select month and year</string>
+    <string name="cd_delete_entry">Delete entry</string>
+    <string name="cd_today_calendar">Today\'s spending</string>
+    <string name="cd_monthly_budget">Monthly budget</string>
+    <string name="cd_month_total">Month total</string>
+    <string name="cd_spending_chart">Spending by category</string>
+    <string name="cd_backup_reminder">Weekly backup due</string>
+    <string name="cd_backspace">Delete last digit</string>
+
+    <string name="tab_expenses">Expenses</string>
+    <string name="tab_income">Income</string>
+    <string name="tab_net_worth">Net worth</string>
+    <string name="tab_more">More</string>
+
+    <string name="backup_due_title">Weekly backup due</string>
+    <string name="backup_now_action">Back up now</string>
+    <string name="backup_later_action">Remind me tomorrow</string>
+
+    <string name="left_after_expenses">LEFT AFTER EXPENSES</string>
+    <string name="over_income_by">OVER INCOME BY</string>
+    <string name="add_income_to_track">Add income to track</string>
+    <string name="spending_exceeds_income">spending exceeds income</string>
+    <string name="label_today">TODAY</string>
+    <string name="label_monthly_budget">MONTHLY BUDGET</string>
+    <string name="hint_set_budget">Set budget</string>
+    <string name="label_month_total">MONTH TOTAL</string>
+    <string name="hint_set_budget_progress">Set a budget to track progress</string>
+
+    <string name="hint_amount">Amount (₹)</string>
+    <string name="hint_note_optional">Note (optional)</string>
+    <string name="action_add_expense">Add expense</string>
+    <string name="section_spending_by_category">SPENDING BY CATEGORY</string>
+    <string name="empty_spending_period">No spending in this period</string>
+    <string name="section_recent">RECENT</string>
+    <string name="empty_expenses">Add your first expense above</string>
+    <string name="label_total">Total</string>
+
+    <string name="range_today">Today</string>
+    <string name="range_week">Last 7 days</string>
+    <string name="range_month">Selected month</string>
+    <string name="range_all">All time</string>
+
+    <string name="label_income">INCOME</string>
+    <string name="label_balance_after_expenses">BALANCE (AFTER EXPENSES)</string>
+    <string name="hint_source_optional">Source (optional)</string>
+    <string name="action_add_income">Add income</string>
+    <string name="section_recent_income">RECENT INCOME</string>
+    <string name="empty_income">Add your first income above</string>
+    <string name="section_monthly_income_tracker">MONTHLY INCOME TRACKER</string>
+    <string name="empty_monthly_income">No income recorded yet</string>
+
+    <string name="label_total_net_worth">TOTAL NET WORTH</string>
+    <string name="hint_current_value">Current value (₹)</string>
+    <string name="action_add_net_worth">Add to net worth</string>
+    <string name="section_by_category">BY CATEGORY</string>
+    <string name="section_fd_by_bank">FD BY BANK</string>
+    <string name="section_sb_by_bank">SAVINGS BANK ACCOUNT BY BANK</string>
+    <string name="empty_bank_entries">No entries yet</string>
+    <string name="section_holdings">HOLDINGS (EDIT A VALUE TO UPDATE IT)</string>
+    <string name="empty_holdings">Add your first holding above</string>
+    <string name="section_monthly_nw_tracker">MONTHLY NET WORTH TRACKER</string>
+    <string name="empty_monthly_nw">Add holdings to start tracking monthly net worth</string>
+
+    <string name="section_backup_restore">BACKUP &amp; RESTORE</string>
+    <string name="backup_description">A safety copy of all your data. Use it to recover after data loss, an app crash or cleared storage. Back up once a week.</string>
+    <string name="backup_none_yet">No backup yet</string>
+    <string name="action_backup_download">Back up now (save JSON)</string>
+    <string name="action_restore_file">Restore from backup file</string>
+    <string name="hint_paste_backup">…or paste the backup text here to restore</string>
+    <string name="action_restore_paste">Restore from pasted text</string>
+    <string name="restore_note">Restoring only adds entries that are missing. It never deletes or overwrites what you already have. Older CSV backups can still be restored.</string>
+
+    <string name="section_security">SECURITY</string>
+    <string name="pin_description">Lock the app with a 4-digit PIN. It asks for the PIN every time you open the app.</string>
+    <string name="pin_status_on">PIN is on</string>
+    <string name="pin_status_off">PIN is off</string>
+    <string name="pin_status_saved">PIN saved</string>
+    <string name="action_set_pin">Set PIN</string>
+    <string name="action_change_pin">Change PIN</string>
+    <string name="action_remove_pin">Remove PIN</string>
+    <string name="pin_disclaimer">The PIN only guards this screen. If you forget it, you will need to clear the app\'s data and restore from a backup, so keep your weekly backup up to date.</string>
+    <string name="pin_prompt_enter">Enter your PIN</string>
+    <string name="pin_prompt_current">Enter current PIN</string>
+    <string name="pin_prompt_create">Create a 4-digit PIN</string>
+    <string name="pin_prompt_new">Enter new PIN</string>
+    <string name="pin_prompt_confirm">Confirm PIN</string>
+    <string name="pin_wrong">Wrong PIN</string>
+    <string name="pin_mismatch">PINs didn\'t match. Try again.</string>
+    <string name="pin_too_many">Too many attempts</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
+</resources>

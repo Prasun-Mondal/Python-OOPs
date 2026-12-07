@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bluebratz Expenses</title>
+<meta name="theme-color" content="#1b1b1a">
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--text:#1b1b1a;--muted:#8b8b86;--line:#ecece8;--field:#f3f3f0;--ink:#1b1b1a;--ink-t:#fff;--accent:#4f7a68;--danger:#b4584f;--glass-b:#ecece8;--hdr:#1b1b1a;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f0e;--card:#181817;--text:#f1f1ee;--muted:#8d8d87;--line:#262624;--field:#21211f;--ink:#f1f1ee;--ink-t:#111;--accent:#8fb3a2;--danger:#d98279;--glass-b:#262624;--hdr:#262624;color-scheme:dark}}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+main{max-width:560px;margin:0 auto;padding:0 18px 130px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -18px 6px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 18px;background:var(--hdr);color:#fff;border-radius:0 0 32px 32px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mono{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--ink-t);display:grid;place-items:center;font-weight:700;flex:none}
+header h1{margin:0;font-size:19px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+header h1 span{font-weight:400;color:var(--muted)}
+.mpill{position:relative;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:14px;white-space:nowrap;flex:none}
+.mpill input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;border:0;padding:0}
+.hero{padding:18px 4px 16px}
+.hero small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:14px}
+h2{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.empty{color:var(--muted);text-align:center;padding:10px}
+.sum-top,.sum-bot{display:grid;grid-template-columns:1fr 1fr}
+.sum-top>div:first-child,.sum-bot>div:first-child{padding-right:12px;border-right:1px solid var(--line)}
+.sum-top>div+div,.sum-bot>div+div{padding-left:14px}
+.l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.big{font-size:clamp(20px,6.4vw,27px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.ok{color:var(--accent);font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;margin-top:4px}
+#leftIc circle{fill:var(--accent)}#leftIc path{stroke:var(--card)}
+.sum hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.ib{display:flex;align-items:center;gap:10px;min-width:0;color:var(--muted)}
+.ib svg{flex:none}
+.val,.bare{font-size:clamp(16px,4.8vw,20px);font-weight:600;color:var(--text)}
+.bare{background:none;border:0;padding:0;height:auto;width:100%;border-radius:0}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:16px 0 10px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+#bnote{display:block;text-align:center;font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.stat b{font-size:20px;font-weight:600}
+.row{display:flex;gap:10px;margin-bottom:10px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{position:relative;min-width:0}
+.fld .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.fld input,.fld select{padding-left:38px}
+input,select,textarea{font:inherit;color:var(--text);background:var(--field);border:1px solid transparent;border-radius:16px;padding:0 14px;min-width:0;width:100%;height:52px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--muted)}
+textarea{padding:12px 14px;height:auto}
+.row input,.row select{flex:1}
+button{font:inherit;font-weight:500;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:12px 16px;min-width:0;cursor:pointer;transition:transform .15s ease,background-color .15s ease}
+button:active{transform:scale(.98);background:var(--field)}
+button.primary{width:100%;height:54px;font-size:16px;color:var(--ink-t);background:var(--ink);border:0;display:flex;align-items:center;justify-content:center;gap:8px}
+button.primary:active{opacity:.85;background:var(--ink)}
+.plus{font-size:22px;font-weight:300;line-height:1;opacity:.75}
+#range{height:auto;width:auto;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:500;flex:0 0 auto}
+#cats{display:flex;align-items:center;gap:6px}
+#cats svg{width:150px;height:150px;flex:none}
+#cats .cat{font-size:14px}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .m{flex:1;min-width:0}
+.item .m div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.item small{color:var(--muted)}
+.item input{height:42px;border-radius:12px}
+.del{border:0;background:none;color:var(--muted);font-size:16px;padding:4px 8px;border-radius:50%}
+.cat{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;margin-top:10px}
+#tabbar{--i:0;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(94vw,440px);display:flex;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.06);z-index:20}
+#pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:999px;background:var(--field);transform:translateX(calc(var(--i)*100%));transition:transform .3s cubic-bezier(.3,1.2,.5,1)}
+#tabbar .tab{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;background:none;border:0;color:var(--muted);font-size:11px;font-weight:500;border-radius:999px}
+#tabbar .tab:active{background:none}
+#tabbar .tab svg{width:24px;height:24px}
+#tabbar .tab.on{color:var(--text)}
+.tab.due::after{content:"";position:absolute;top:7px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--card)}
+#intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(24px + env(safe-area-inset-bottom,0px));transition:opacity .35s ease,transform .35s ease}
+#intro[hidden]{display:none}
+#intro.out{opacity:0;transform:scale(1.02);pointer-events:none}
+#intro .in{width:min(100%,380px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#intro .mono{width:64px;height:64px;font-size:28px}
+#intro h1{font-size:36px;line-height:1.1;margin:6px 0 0;font-weight:700;letter-spacing:-.02em;text-align:left}
+#intro h1 span{font-weight:400;color:var(--muted)}
+#intro .sub{color:var(--muted);margin:0}
+#pinArea{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:10px}
+#pinArea[hidden]{display:none}
+#dots{display:flex;gap:16px}
+#dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--muted);transition:background .15s}
+#dots i.on{background:var(--text);border-color:var(--text)}
+#dots.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#pinMsg{min-height:18px;font-size:13px;color:var(--danger)}
+#pad{display:grid;grid-template-columns:repeat(3,68px);gap:12px;justify-content:center}
+#pad button{width:68px;height:68px;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:26px;font-weight:400}
+#pad button[data-k="c"]{font-size:13px;background:none;border:0}
+#pad button[data-k="b"]{background:none;border:0;font-size:22px}
+#pad button:active{background:var(--line)}
+@media (max-height:660px){#pad{grid-template-columns:repeat(3,58px);gap:8px}#pad button{width:58px;height:58px;font-size:22px}#intro h1{font-size:30px}}
+#intro .in{position:relative}
+#intro.closing{pointer-events:none}
+#intro .sub,#intro #pinArea{transition:opacity .25s ease}
+#intro.closing .sub,#intro.closing #pinArea{opacity:0}
+header h1 span{color:rgba(255,255,255,.6)}
+header .mono,#intro .mono{background:#fff;color:var(--hdr)}
+header .mpill{background:rgba(255,255,255,.12);border:0;color:#fff}
+#intro{background:var(--hdr);color:#fff}
+#intro h1 span,#intro .sub{color:rgba(255,255,255,.6)}
+#intro #dots i{border-color:rgba(255,255,255,.5)}
+#intro #dots i.on{background:#fff;border-color:#fff}
+#intro #pinMsg{color:#ff9d94}
+#intro #pad button{background:rgba(255,255,255,.1);border:0;color:#fff}
+#intro #pad button[data-k="c"],#intro #pad button[data-k="b"]{background:none}
+#intro #pad button:active{background:rgba(255,255,255,.22)}
+body.more .mpill,body.more .hero{display:none}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left;line-height:normal;position:relative}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}
+input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.fld .ic{z-index:1}
+.fld select{padding-left:14px}
+</style>
+</head>
+<body>
+<div id="intro"><div class="in"><span class="mono" id="introMono">B</span><h1 id="introH">Bluebratz<br><span>Expenses</span></h1><p class="sub" id="pinSub">A calm place for your money.</p>
+<div id="pinArea" hidden><div id="dots"><i></i><i></i><i></i><i></i></div><div id="pinMsg"></div><div id="pad"></div></div></div></div>
+<main>
+<div hidden><input id="emonth" type="month"><input id="imonth" type="month"><input id="nwmonth" type="month"></div>
+<header>
+<div class="brand"><span class="mono" id="hMono">B</span><h1 id="hH">Bluebratz<br><span>Expenses</span></h1></div>
+<label class="mpill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="pilltxt"></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><input id="gmonth" type="month" aria-label="Month and year"></label>
+</header>
+<div id="bkBanner" class="card" hidden>
+<div style="display:flex;align-items:center;gap:10px"><span style="font-size:26px">🔔</span><div style="flex:1;min-width:0"><b>Weekly backup due</b><div class="l" id="bkTxt" style="font-size:14px"></div></div></div>
+<div class="row" style="margin:12px 0 0"><button id="bkNow">Back up now</button><button id="bkLater">Remind me tomorrow</button></div>
+</div>
+<div class="hero"><small>Month &amp; year</small><b id="bmonth">—</b></div>
+
+<nav id="tabbar"><i id="pill"></i><button class="tab on" data-t="exp"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><small>Expenses</small></button><button class="tab" data-t="inc"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" stroke-width="3.2"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><small>Income</small></button><button class="tab" data-t="nw"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.5-1-1.7-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.6 3 2 3 .8 3 2-1.3 2-3 2c-1.3 0-2.5-.5-3-1.5"/></svg><small>Net worth</small></button><button class="tab" data-t="more"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><small>More</small></button></nav>
+
+<section id="tab-exp">
+<div class="card sum">
+ <div class="sum-top">
+  <div><span class="l" id="leftL">Left after expenses</span><div class="big" id="leftV">—</div><div class="ok"><svg id="leftIc" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="leftP"></span></div></div>
+  <div><span class="l">Today</span><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><div class="big" id="today" style="font-size:clamp(18px,6vw,26px)">₹0.00</div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div></div>
+ </div>
+ <hr>
+ <div class="sum-bot">
+  <div class="ib"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h15M16 14.5h2"/></svg><div style="min-width:0"><span class="l">Monthly budget</span><input id="budget" class="bare" type="number" inputmode="decimal" placeholder="Set budget"></div></div>
+  <div class="ib"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="2" width="4" height="19" rx="1"/></svg><div><span class="l">Month total</span><div class="val" id="month">₹0.00</div></div></div>
+ </div>
+ <div class="bar"><i id="bfill" style="width:0%"></i></div>
+ <span id="bnote"></span>
+</div>
+
+<div class="card">
+ <div class="form">
+  <div class="fld"><span class="ic">₹</span><input id="amt" type="number" inputmode="decimal" step="0.01" placeholder="Amount (₹)"></div>
+  <div class="fld"><select id="cat"></select></div>
+  <div class="fld"><span class="ic">✎</span><input id="note" type="text" placeholder="Note (optional)"></div>
+  <div class="fld"><span class="ic">◷</span><input id="date" type="date"></div>
+ </div>
+ <button class="primary" id="add" style="margin-top:14px"><span class="plus">+</span>Add expense</button>
+</div>
+
+<div class="card"><div class="row" style="align-items:center;margin-bottom:4px"><h2 style="flex:1;margin:0;display:flex;align-items:center;gap:8px;min-width:0"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".25"/><path d="M12 12V2a10 10 0 0 1 10 10z" fill="currentColor"/></svg>Spending by category</h2><select id="range" style="flex:0 0 auto"><option value="today">Today</option><option value="week">Last 7 days</option><option value="month" selected>Selected month</option><option value="all">All time</option></select></div><div id="cats"></div></div>
+
+<div class="card"><h2>Recent</h2><div id="list"></div></div>
+
+
+</section>
+
+<section id="tab-inc" hidden>
+<div class="card stats">
+  <div class="stat"><small>Income</small><b id="inMonth">₹0.00</b></div>
+  <div class="stat"><small>Balance (after expenses)</small><b id="inBal">₹0.00</b></div>
+  <div class="stat"><small>Prasun</small><b id="inP" style="font-size:18px">₹0.00</b></div>
+  <div class="stat"><small>Bratati</small><b id="inB" style="font-size:18px">₹0.00</b></div>
+</div>
+<div class="card">
+  <div class="row"><input id="iamt" type="number" inputmode="decimal" step="0.01" placeholder="Amount (₹)"><select id="iown"><option>Prasun</option><option>Bratati</option></select></div>
+  <div class="row"><input id="inote2" type="text" placeholder="Source (optional)"><input id="idate" type="date"></div>
+  <button class="primary" id="iadd"><span class="plus">+</span>Add income</button>
+</div>
+<div class="card"><h2>Recent income</h2><div id="ilist"></div></div>
+<div class="card"><h2>Monthly income tracker</h2><div id="imon"></div></div>
+</section>
+<section id="tab-nw" hidden>
+<div class="card">
+  <div class="stat"><small>Total net worth</small><b id="nwTot" style="font-size:28px">₹0.00</b></div>
+  <div class="cat"><span>Prasun</span><b id="nwP">₹0.00</b></div>
+  <div class="cat"><span>Bratati</span><b id="nwB">₹0.00</b></div>
+  <div id="nwcopy"></div>
+</div>
+<div class="card">
+  <div class="row"><select id="acat"><option>FD</option><option>Mutual fund</option><option>Cash in hand</option><option>EPFO</option><option>Savings bank account</option></select><select id="aown"><option>Prasun</option><option>Bratati</option></select></div>
+  <div class="row" id="abankrow"><select id="abank"></select></div>
+  <div class="row"><input id="aamt" type="number" inputmode="decimal" step="0.01" placeholder="Current value (₹)"><input id="anote" type="text" placeholder="Note (optional)"></div>
+  <button class="primary" id="aadd"><span class="plus">+</span>Add to net worth</button>
+</div>
+<div class="card"><h2>By category</h2><div id="nwCat"></div></div>
+<div class="card"><h2>FD by bank</h2><div id="nwFd"></div></div>
+<div class="card"><h2>Savings bank account by bank</h2><div id="nwSb"></div></div>
+<div class="card"><h2>Holdings (edit a value to update it)</h2><div id="alist"></div></div>
+<div class="card"><h2>Monthly net worth tracker</h2><div id="nwmon"></div></div>
+</section>
+<section id="tab-more" hidden>
+<div class="card"><h2>Backup &amp; restore</h2>
+<p class="l" style="margin:0 0 6px;font-size:14px">A safety copy of all your data. Use it to recover after data loss, an app crash or cleared storage. Back up once a week.</p>
+<div id="lastbk" class="l" style="margin:0 0 12px;font-weight:600"></div>
+<button class="primary" id="export" style="width:100%">Back up now (download JSON)</button>
+<input type="file" id="ifile" accept=".json,application/json,.csv,text/plain" hidden>
+<button id="ibtn" style="width:100%;margin-top:10px">Restore from backup file</button>
+<textarea id="ipaste" rows="3" placeholder="…or paste the backup text here to restore" style="width:100%;margin-top:10px;font:inherit;color:var(--text);background:var(--field);border:1px solid var(--glass-b);border-radius:16px;padding:10px"></textarea>
+<button id="ipbtn" style="width:100%;margin-top:10px">Restore from pasted text</button>
+<div id="exmsg" class="empty" style="padding:10px 0 0"></div>
+<p class="l" style="margin:6px 0 0;font-size:13px">Restoring only adds entries that are missing. It never deletes or overwrites what you already have. Older CSV backups can still be restored.</p>
+</div>
+<div class="card"><h2>Security</h2>
+<p class="l" style="margin:0 0 6px;font-size:14px;text-transform:none;letter-spacing:0">Lock the app with a 4-digit PIN. It asks for the PIN every time you open the app.</p>
+<div id="pinStat" class="l" style="margin:0 0 12px;font-weight:600"></div>
+<button id="pinSet" style="width:100%">Set PIN</button>
+<button id="pinRemove" style="width:100%;margin-top:10px" hidden>Remove PIN</button>
+<p class="l" style="margin:12px 0 0;font-size:13px;text-transform:none;letter-spacing:0">The PIN only guards this screen. If you forget it, you will need to clear the app’s data and restore from a backup, so keep your weekly backup up to date.</p>
+</div>
+</section>
+</main>
+<script>
+const CATS=["🍔 Food","🚌 Transport","🛒 Groceries","🏠 Bills","🎬 Fun","🛍️ Shopping","💊 Health","📦 Other"];
+let expenses=[],budget=0,incomes=[],assets=[],nwHist={};
+const COLORS=["#4f7a68","#8fb3a2","#b9a99a","#2f4a40","#d3c7bb","#7f8f8a","#a9c4b8","#c9c9c4"];
+const catName=c=>String(c);
+const $=id=>document.getElementById(id);
+const fmt=n=>"₹"+n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let users=[],cur=null;
+function load(){
+  try{const s=localStorage.getItem("expenses-v2");
+    if(s){const o=JSON.parse(s);users=o.users||[];cur=o.cur}
+    else{const s1=localStorage.getItem("expenses-v1");if(s1){const o=JSON.parse(s1);users=[{id:1,name:"Me",expenses:o.expenses||[],budget:o.budget||0}]}}
+  }catch(e){}
+  if(!users.length)users=[{id:1,name:"Me",expenses:[],budget:0}];
+  if(!users.some(u=>u.id===cur))cur=users[0].id;
+  pick(cur);
+}
+function pick(id){cur=id;const u=users.find(x=>x.id===id);expenses=u.expenses;budget=u.budget;incomes=u.incomes||[];assets=(u.assets||[]).map(a=>({...a,month:a.month||ymd(new Date()).slice(0,7),bank:BANKMAP[a.bank]||a.bank}));nwHist=u.nwHist||{}}
+function save(){const u=users.find(x=>x.id===cur);u.expenses=expenses;u.budget=budget;u.incomes=incomes;u.assets=assets;u.nwHist=nwHist;try{localStorage.setItem("expenses-v2",JSON.stringify({users,cur}))}catch(e){}}
+function render(){
+  bkRender();
+  {const g=$("gmonth").value||ymd(new Date()).slice(0,7),[yy,mm]=g.split("-"),L=new Date(+yy,+mm-1,1).toLocaleString("en-IN",{month:"long",year:"numeric"});$("bmonth").textContent=L;$("pilltxt").textContent=L}
+  const now=ymd(new Date()),mon=now.slice(0,7);
+  const em=$("emonth").value||mon,month=expenses.filter(e=>e.date.startsWith(em));
+  const sum=a=>a.reduce((t,e)=>t+e.amount,0);
+  $("today").textContent=fmt(sum(expenses.filter(e=>e.date===now)));
+  const mt=sum(month);
+  $("month").textContent=fmt(mt);
+  const imn=$("imonth").value||mon;
+  const itE=sum(incomes.filter(e=>e.date.startsWith(em))),leftE=itE-mt;
+  $("leftL").textContent=(itE>0&&leftE<0)?"Over income by":"Left after expenses";
+  $("leftV").textContent=itE>0?fmt(Math.abs(leftE)):"\u2014";
+  $("leftP").textContent=itE>0?(leftE>=0?"("+Math.round(leftE/itE*100)+"% saved)":"spending exceeds income"):"Add income to track";
+  $("leftIc").style.display=(itE>0&&leftE>=0)?"":"none";
+  const inM=incomes.filter(e=>e.date.startsWith(imn)),it=sum(inM),left=it-sum(expenses.filter(e=>e.date.startsWith(imn)));
+  $("inMonth").textContent=fmt(it);$("inBal").textContent=fmt(left);
+  $("inP").textContent=fmt(sum(inM.filter(e=>e.owner==="Prasun")));$("inB").textContent=fmt(sum(inM.filter(e=>e.owner==="Bratati")));
+  const il=$("ilist");il.textContent="";
+  const ir=incomes.filter(e=>e.date.startsWith(imn)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  if(!ir.length){il.innerHTML='<div class="empty">Add your first income above</div>'}
+  ir.forEach(e=>{const r=document.createElement("div");r.className="item";
+    r.innerHTML='<div class="m"><div></div><small></small></div><b></b><button class="del" aria-label="Delete">✕</button>';
+    r.querySelector(".m div").textContent=e.owner+(e.note?" · "+e.note:"");
+    r.querySelector("small").textContent=e.date;
+    r.querySelector("b").textContent=fmt(e.amount);
+    r.querySelector(".del").onclick=()=>{incomes=incomes.filter(x=>x.id!==e.id);save();render()};
+    il.appendChild(r)});
+  const mlab=k=>{const [y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleString("en-IN",{month:"short",year:"numeric"})};
+  const sm=$("nwmonth").value||mon,A=assets.filter(a=>a.month===sm);
+  const cp=$("nwcopy");cp.textContent="";
+  const pm=[...new Set(assets.map(a=>a.month))].filter(k=>k<sm).sort().pop();
+  if(!A.length&&pm){const cb=document.createElement("button");cb.style.cssText="width:100%;margin-top:10px";cb.textContent="Copy holdings from "+mlab(pm);
+    cb.onclick=()=>{assets.filter(a=>a.month===pm).forEach((a,i)=>assets.push({...a,id:Date.now()+i,month:sm}));save();render()};cp.appendChild(cb)}
+  $("nwTot").textContent=fmt(sum(A));
+  $("nwP").textContent=fmt(sum(A.filter(a=>a.owner==="Prasun")));$("nwB").textContent=fmt(sum(A.filter(a=>a.owner==="Bratati")));
+  const rowEl=(host,label,val,sub)=>{const d=document.createElement("div");d.className="cat";d.style.alignItems="center";
+    const lb=document.createElement("span");lb.textContent=label;
+    if(sub){const s=document.createElement("small");s.style.cssText="display:block;color:var(--muted)";s.textContent=sub;lb.appendChild(s)}
+    const b=document.createElement("b");b.textContent=fmt(val);d.append(lb,b);host.appendChild(d)};
+  const nc=$("nwCat");nc.textContent="";
+  ["FD","Mutual fund","Cash in hand","EPFO","Savings bank account"].forEach(c=>rowEl(nc,c,sum(A.filter(a=>a.cat===c))));
+  [["FD","nwFd"],["Savings bank account","nwSb"]].forEach(([c,id])=>{const h=$(id);h.textContent="";
+    BANKS.forEach(([bn])=>{const m=A.filter(a=>a.cat===c&&a.bank===bn);if(!m.length)return;
+      rowEl(h,bn,sum(m),["Prasun","Bratati"].filter(o=>m.some(a=>a.owner===o)).map(o=>o+" "+fmt(sum(m.filter(a=>a.owner===o)))).join(" · "))});
+    if(!h.children.length)h.innerHTML='<div class="empty">No entries yet</div>'});
+  const al=$("alist");al.textContent="";
+  if(!A.length){al.innerHTML='<div class="empty">Add your first holding above</div>'}
+  A.forEach(a=>{const r=document.createElement("div");r.className="item";
+    r.innerHTML='<div class="m"><div></div><small></small></div><input type="number" inputmode="decimal" step="0.01" style="flex:0 0 120px;text-align:right"><button class="del" aria-label="Delete">✕</button>';
+    r.querySelector(".m div").textContent=a.cat+(a.bank?" · "+a.bank:"");
+    r.querySelector("small").textContent=a.owner+(a.note?" · "+a.note:"");
+    const inp=r.querySelector("input");inp.value=a.amount;
+    inp.onchange=()=>{const v=parseFloat(inp.value);if(v>=0){a.amount=v;save();render()}else inp.value=a.amount};
+    r.querySelector(".del").onclick=()=>{assets=assets.filter(x=>x.id!==a.id);save();render()};
+    al.appendChild(r)});
+  const imEl=$("imon");imEl.textContent="";
+  const ik=[...new Set(incomes.map(e=>e.date.slice(0,7)))].sort().reverse();
+  if(!ik.length){imEl.innerHTML='<div class="empty">No income recorded yet</div>'}
+  ik.forEach(k=>{const m=incomes.filter(e=>e.date.startsWith(k)),tot=sum(m),sp=sum(expenses.filter(e=>e.date.startsWith(k)));
+    rowEl(imEl,mlab(k),tot,["Prasun","Bratati"].map(o=>o+" "+fmt(sum(m.filter(e=>e.owner===o)))).join(" · ")+" — Spent "+fmt(sp)+" · Saved "+fmt(tot-sp))});
+  const hist={};assets.forEach(a=>{const h=hist[a.month]||(hist[a.month]={tot:0,p:0,b:0});h.tot+=a.amount;if(a.owner==="Prasun")h.p+=a.amount;else h.b+=a.amount});
+  const nk=Object.keys(hist).sort(),nm=$("nwmon");nm.textContent="";
+  if(!nk.length){nm.innerHTML='<div class="empty">Add holdings to start tracking monthly net worth</div>'}
+  nk.slice().reverse().forEach(k=>{const s=hist[k],i=nk.indexOf(k),prev=i>0?hist[nk[i-1]]:null;
+    const ch=prev?"Change "+(s.tot-prev.tot>=0?"+":"−")+fmt(Math.abs(s.tot-prev.tot))+" — ":"";
+    rowEl(nm,mlab(k),s.tot,ch+"Prasun "+fmt(s.p)+" · Bratati "+fmt(s.b))});
+  $("budget").value=budget||"";
+  if(budget>0){const p=Math.min(100,mt/budget*100);$("bfill").style.width=p+"%";$("bfill").style.background=mt>budget?"var(--danger)":"var(--accent)";
+    $("bnote").textContent=mt>budget?"Over budget by "+fmt(mt-budget):fmt(budget-mt)+" left of budget"}
+  else{$("bfill").style.width="0%";$("bnote").textContent="Set a budget to track progress"}
+  const rg=$("range").value,d6=new Date();d6.setDate(d6.getDate()-6);const wk=ymd(d6);
+  const inR=rg==="today"?expenses.filter(e=>e.date===now):rg==="week"?expenses.filter(e=>e.date>=wk&&e.date<=now):rg==="month"?month:expenses;
+  const by={};inR.forEach(e=>by[e.cat]=(by[e.cat]||0)+e.amount);
+  const cEl=$("cats");cEl.textContent="";
+  const ents=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  if(!ents.length){cEl.innerHTML='<div class="empty">No spending in this period</div>'}
+  else{
+    const tot=ents.reduce((t,x)=>t+x[1],0),C=2*Math.PI*56;let off=0,segs="";
+    ents.forEach(([c,v],i)=>{const len=v/tot*C;segs+='<circle cx="80" cy="80" r="56" fill="none" stroke="'+COLORS[i%COLORS.length]+'" stroke-width="28" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 80 80)"/>';off+=len});
+    const w=document.createElement("div");w.style.cssText="text-align:center";
+    w.innerHTML='<svg viewBox="0 0 160 160" width="190" height="190" role="img" aria-label="Spending by category">'+segs+'<text x="80" y="76" text-anchor="middle" font-size="9" fill="var(--muted)">Total</text><text x="80" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)"></text></svg>';
+    w.querySelector("text:last-of-type").textContent="\u20b9"+Math.round(tot).toLocaleString("en-IN");
+    cEl.appendChild(w);const lg=document.createElement("div");lg.style.cssText="flex:1;min-width:0";cEl.appendChild(lg);
+    ents.forEach(([c,v],i)=>{const r=document.createElement("div");r.className="cat";r.style.alignItems="center";
+      r.innerHTML='<span style="display:flex;align-items:center;gap:8px;min-width:0"><i style="width:12px;height:12px;border-radius:50%;flex:none"></i><span></span></span><span style="white-space:nowrap"><b></b> <small style="color:var(--muted)"></small></span>';
+      r.querySelector("i").style.background=COLORS[i%COLORS.length];
+      r.querySelector("span span").textContent=catName(c);
+      r.querySelector("b").textContent=fmt(v);
+      r.querySelector("small").textContent=Math.round(v/tot*100)+"%";
+      lg.appendChild(r)});
+  }
+  const l=$("list");l.textContent="";
+  const rec=expenses.filter(e=>e.date.startsWith(em)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  if(!rec.length){l.innerHTML='<div class="empty">Add your first expense above</div>'}
+  rec.forEach(e=>{const r=document.createElement("div");r.className="item";
+    r.innerHTML='<div class="m"><div></div><small></small></div><b></b><button class="del" aria-label="Delete">✕</button>';
+    r.querySelector(".m div").textContent=catName(e.cat)+(e.note?" · "+e.note:"");
+    r.querySelector("small").textContent=e.date;
+    r.querySelector("b").textContent=fmt(e.amount);
+    r.querySelector(".del").onclick=()=>{expenses=expenses.filter(x=>x.id!==e.id);save();render()};
+    l.appendChild(r)});
+}
+CATS.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=catName(c);$("cat").appendChild(o)});
+$("date").value=ymd(new Date());
+$("add").onclick=()=>{
+  const a=parseFloat($("amt").value);
+  if(!(a>0)){$("amt").focus();return}
+  expenses.push({id:Date.now(),amount:a,cat:$("cat").value,note:$("note").value.trim(),date:$("date").value||ymd(new Date())});
+  $("amt").value="";$("note").value="";save();render();
+};
+$("budget").onchange=()=>{budget=parseFloat($("budget").value)||0;save();render()};
+$("iadd").onclick=()=>{const a=parseFloat($("iamt").value);if(!(a>0)){$("iamt").focus();return}
+  incomes.push({id:Date.now(),amount:a,owner:$("iown").value,note:$("inote2").value.trim(),date:$("idate").value||ymd(new Date())});
+  $("iamt").value="";$("inote2").value="";save();render()};
+$("idate").value=ymd(new Date());
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+  ["exp","inc","nw","more"].forEach(t=>$("tab-"+t).hidden=b.dataset.t!==t);document.body.classList.toggle("more",b.dataset.t==="more");$("tabbar").style.setProperty("--i",["exp","inc","nw","more"].indexOf(b.dataset.t));window.scrollTo(0,0)});
+const BANKS=[["State Bank of India",["Prasun","Bratati"]],["HDFC Bank",["Prasun","Bratati"]],["Utkarsh Small Finance Bank",["Prasun","Bratati"]],["Indian Bank",["Prasun"]],["Bandhan Bank",["Bratati"]]];
+const BANKMAP={"SBI":"State Bank of India","HDFC":"HDFC Bank","Utkarsh":"Utkarsh Small Finance Bank"};
+const BANKCATS=["FD","Savings bank account"];
+function bankOpts(){const o=$("aown").value;$("abank").textContent="";
+  BANKS.filter(b=>b[1].includes(o)).forEach(b=>{const x=document.createElement("option");x.textContent=b[0];$("abank").appendChild(x)});
+  $("abankrow").style.display=BANKCATS.includes($("acat").value)?"flex":"none"}
+$("acat").onchange=bankOpts;$("aown").onchange=bankOpts;bankOpts();
+$("nwmonth").value=ymd(new Date()).slice(0,7);$("nwmonth").onchange=()=>{fixM("nwmonth");render()};
+$("aadd").onclick=()=>{const v=parseFloat($("aamt").value);if(!(v>=0)){$("aamt").focus();return}
+  const c=$("acat").value;
+  assets.push({id:Date.now(),month:$("nwmonth").value||ymd(new Date()).slice(0,7),cat:c,bank:BANKCATS.includes(c)?$("abank").value:"",owner:$("aown").value,note:$("anote").value.trim(),amount:v});
+  $("aamt").value="";$("anote").value="";save();render()};
+const monDate=m=>m===ymd(new Date()).slice(0,7)?ymd(new Date()):m+"-01";
+const MAXM=ymd(new Date()).slice(0,7),MAXD=ymd(new Date(new Date().getFullYear(),new Date().getMonth()+1,0));
+["emonth","imonth","nwmonth"].forEach(id=>{$(id).max=MAXM});$("date").max=$("idate").max=MAXD;
+const fixM=id=>{const e=$(id);if(!e.value||e.value>MAXM)e.value=MAXM};
+$("emonth").value=$("imonth").value=MAXM;
+$("emonth").onchange=()=>{fixM("emonth");$("date").value=monDate($("emonth").value||ymd(new Date()).slice(0,7));render()};
+$("imonth").onchange=()=>{fixM("imonth");$("idate").value=monDate($("imonth").value||ymd(new Date()).slice(0,7));render()};
+$("gmonth").max=MAXM;$("gmonth").value=MAXM;
+$("gmonth").onchange=()=>{fixM("gmonth");const v=$("gmonth").value;["emonth","imonth","nwmonth"].forEach(id=>{$(id).value=v});$("date").value=monDate(v);$("idate").value=monDate(v);render()};
+$("range").onchange=render;
+const HDR=["type","date","month","category","bank","owner","note","amount"];
+const setMsg=m=>{$("exmsg").textContent=m};
+function buildBackup(){return JSON.stringify({app:"bluebratz",version:1,exportedAt:new Date().toISOString(),data:{budget,expenses,incomes,assets}},null,2)}
+function parseCSV(t){
+  const out=[];let row=[],f="",q=false;t=t.replace(/^\uFEFF/,"");
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===","){row.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";if(row.length>1||row[0]!=="")out.push(row);row=[]}
+    else f+=c}
+  row.push(f);if(row.length>1||row[0]!=="")out.push(row);
+  return out}
+function csvToData(text){
+  const rows=parseCSV(text);
+  if(!rows.length||rows[0].join(",")!==HDR.join(","))return null;
+  const d={budget:0,expenses:[],incomes:[],assets:[]};
+  rows.slice(1).forEach(r=>{const [type,date,month,cat,bank,owner,note,amt]=r,amount=parseFloat(amt);
+    if(isNaN(amount))return;
+    if(type==="budget")d.budget=amount;
+    else if(type==="expense")d.expenses.push({date,cat,note,amount});
+    else if(type==="income")d.incomes.push({date,owner,note,amount});
+    else if(type==="holding")d.assets.push({month,cat,bank,owner,note,amount})});
+  return d}
+function restore(text){
+  const bad="This doesn\u2019t look like a Bluebratz backup file.";
+  let d;
+  try{const t=text.trim();
+    if(t[0]==="{"){const o=JSON.parse(t);if(o.app!=="bluebratz"||!o.data)return bad;d=o.data}
+    else d=csvToData(text)}catch(e){return "Couldn\u2019t read that backup."}
+  if(!d)return bad;
+  const key=o=>JSON.stringify(o),num=x=>typeof x==="number"?x:parseFloat(x),dt=/^\d{4}-\d{2}-\d{2}$/,mt=/^\d{4}-\d{2}$/,ow=o=>o==="Prasun"||o==="Bratati";
+  const sE=new Set(expenses.map(e=>key([e.date,e.cat,e.note||"",e.amount])));
+  const sI=new Set(incomes.map(e=>key([e.date,e.owner,e.note||"",e.amount])));
+  const sH=new Set(assets.map(a=>key([a.month,a.cat,a.bank||"",a.owner,a.note||"",a.amount])));
+  let nE=0,nI=0,nH=0,skip=0,id=Date.now();
+  (d.expenses||[]).forEach(e=>{const amount=num(e.amount),note=e.note||"";
+    if(!(amount>=0)||!dt.test(e.date)||!e.cat)return;
+    if(sE.has(key([e.date,e.cat,note,amount]))){skip++;return}
+    expenses.push({id:id++,amount,cat:e.cat,note,date:e.date});nE++});
+  (d.incomes||[]).forEach(e=>{const amount=num(e.amount),note=e.note||"";
+    if(!(amount>=0)||!dt.test(e.date)||!ow(e.owner))return;
+    if(sI.has(key([e.date,e.owner,note,amount]))){skip++;return}
+    incomes.push({id:id++,amount,owner:e.owner,note,date:e.date});nI++});
+  (d.assets||[]).forEach(a=>{const amount=num(a.amount),note=a.note||"",bank=BANKMAP[a.bank]||a.bank||"";
+    if(!(amount>=0)||!mt.test(a.month)||!ow(a.owner)||!a.cat)return;
+    if(sH.has(key([a.month,a.cat,bank,a.owner,note,amount]))){skip++;return}
+    assets.push({id:id++,month:a.month,cat:a.cat,bank,owner:a.owner,note,amount});nH++});
+  const bg=num(d.budget);if(bg>0)budget=bg;
+  save();render();
+  return "Restored "+nE+" expenses, "+nI+" income entries, "+nH+" holdings"+(skip?" ("+skip+" already present, skipped)":"")+".";
+}
+const LB="bluebratz-last-backup",SN="bluebratz-backup-snooze",WEEK=7*864e5;
+const lsGet=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+function bkDue(){const has=expenses.length+incomes.length+assets.length>0;return has&&Date.now()-lsGet(LB)>=WEEK&&Date.now()>lsGet(SN)}
+function bkRender(){
+  const last=lsGet(LB),d=bkDue();
+  $("bkBanner").hidden=!d;
+  document.querySelector('.tab[data-t="more"]').classList.toggle("due",d);
+  if(d)$("bkTxt").textContent=last?"Last backup was "+Math.floor((Date.now()-last)/864e5)+" days ago. Save a copy in case of data loss or an app crash.":"You haven\u2019t backed up yet. Save a copy in case of data loss or an app crash.";
+  $("lastbk").textContent=last?"Last backup: "+new Date(last).toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}):"No backup yet";
+}
+function markBackup(){lsSet(LB,Date.now());bkRender()}
+async function saveFile(csv,name){
+  try{const dl=await claude.use("downloads");if(dl){await dl.save({filename:name,data:csv});setMsg("Backup saved");markBackup();return}}catch(e){if(e&&e.code=="dismissed")return}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setMsg("Backup downloaded");markBackup();return}catch(e){}
+  try{await navigator.clipboard.writeText(csv);setMsg("Download unavailable here, so the backup was copied to your clipboard");markBackup()}
+  catch(e){setMsg("Export isn\u2019t available in this view")}
+}
+$("export").onclick=()=>saveFile(buildBackup(),"bluebratz-backup-"+ymd(new Date())+".json");
+$("bkNow").onclick=()=>saveFile(buildBackup(),"bluebratz-backup-"+ymd(new Date())+".json");
+$("bkLater").onclick=()=>{lsSet(SN,Date.now()+864e5);bkRender()};
+const PINK="bluebratz-pin",LOCKK="bluebratz-lock-until",intro=$("intro");
+const getPin=()=>{try{return localStorage.getItem(PINK)||""}catch(e){return ""}};
+const putPin=h=>{try{h?localStorage.setItem(PINK,h):localStorage.removeItem(PINK)}catch(e){}};
+async function hashPin(p,salt){
+  try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+p));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+  catch(e){let h=5381;for(const c of salt+":"+p)h=((h<<5)+h+c.charCodeAt(0))|0;return "f"+h}}
+async function checkPin(p,stored){const [salt,h]=stored.split("$");return (await hashPin(p,salt))===h}
+let pinBuf="",pinDone=null,canCancel=false,pinNote="";
+["1","2","3","4","5","6","7","8","9","c","0","b"].forEach(k=>{const b=document.createElement("button");b.dataset.k=k;b.textContent=k==="b"?"\u232b":k==="c"?"Cancel":k;$("pad").appendChild(b)});
+const paintDots=()=>document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length));
+let closeTimer=0;
+const brandEl=document.querySelector("header .brand"),MORPH=["introMono|hMono","introH|hH"];
+function resetMorph(){clearTimeout(closeTimer);intro.classList.remove("closing","out");brandEl.style.visibility="";intro.getAnimations().forEach(x=>x.cancel());MORPH.forEach(m=>{const A=$(m.split("|")[0]);A.getAnimations().forEach(x=>x.cancel());A.style.transformOrigin=""})}
+const openOv=()=>{resetMorph();intro.hidden=false};
+function closeOv(){
+  if(intro.hidden)return;
+  window.scrollTo(0,0);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||!intro.animate){intro.classList.add("out");closeTimer=setTimeout(()=>{intro.hidden=true},350);return}
+  brandEl.style.visibility="hidden";
+  intro.classList.add("closing");
+  const D=950,E="cubic-bezier(.65,0,.25,1)",sr=intro.getBoundingClientRect(),hb=document.querySelector("header").getBoundingClientRect();
+  intro.animate([{clipPath:"inset(0px 0px 0px 0px round 0px 0px 0px 0px)"},{clipPath:"inset("+hb.top+"px "+(sr.width-hb.right)+"px "+(sr.height-hb.bottom)+"px "+hb.left+"px round 0px 0px 32px 32px)"}],{duration:D,easing:E,fill:"forwards"});
+  MORPH.forEach(m=>{const [a,b]=m.split("|"),A=$(a),ra=A.getBoundingClientRect(),rb=$(b).getBoundingClientRect();
+    A.style.transformOrigin="0 0";
+    A.animate([{transform:"none"},{transform:"translate("+(rb.left-ra.left)+"px,"+(rb.top-ra.top)+"px) scale("+(rb.width/ra.width)+")"}],{duration:D,easing:E,fill:"forwards"})});
+  closeTimer=setTimeout(()=>{brandEl.style.visibility="";intro.hidden=true;resetMorph()},D+40);
+}
+function endPin(){$("pinArea").hidden=true;$("pinSub").textContent="A calm place for your money.";pinUi();closeOv()}
+function readPin(sub,cancelable){return new Promise(res=>{
+  pinBuf="";paintDots();canCancel=cancelable;
+  $("pinSub").textContent=sub;$("pinMsg").textContent=pinNote;pinNote="";
+  $("pad").querySelector('[data-k="c"]').style.visibility=cancelable?"visible":"hidden";
+  $("pinArea").hidden=false;openOv();pinDone=res})}
+function pinPress(k){
+  if(!pinDone)return;
+  if(k==="c"){if(!canCancel)return;const r=pinDone;pinDone=null;r(null);return}
+  $("pinMsg").textContent="";
+  if(k==="b")pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=k;
+  paintDots();
+  if(pinBuf.length===4){const r=pinDone,v=pinBuf;pinDone=null;setTimeout(()=>{pinBuf="";paintDots();r(v)},120)}}
+$("pad").onclick=e=>{const b=e.target.closest("button");if(b)pinPress(b.dataset.k)};
+document.addEventListener("keydown",e=>{if(intro.hidden||$("pinArea").hidden)return;if(/^\d$/.test(e.key))pinPress(e.key);else if(e.key==="Backspace")pinPress("b");else if(e.key==="Escape")pinPress("c")});
+const shakeDots=()=>{const d=$("dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")};
+async function verifyLoop(sub,cancelable){
+  const st=getPin();let fails=0;
+  for(;;){
+    let left=lsGet(LOCKK)-Date.now();
+    if(left>0){$("pinArea").hidden=false;openOv();
+      while(left>0){$("pinSub").textContent="Too many attempts";$("pinMsg").textContent="Try again in "+Math.ceil(left/1000)+"s";await new Promise(r=>setTimeout(r,500));left=lsGet(LOCKK)-Date.now()}}
+    const v=await readPin(sub,cancelable);
+    if(v===null)return false;
+    if(await checkPin(v,st))return true;
+    fails++;shakeDots();pinNote="Wrong PIN";
+    if(fails>=5){lsSet(LOCKK,Date.now()+30000);fails=0;pinNote=""}}}
+async function lockScreen(){
+  if(!getPin()){$("pinArea").hidden=true;openOv();setTimeout(closeOv,1300);return}
+  await verifyLoop("Enter your PIN",false);endPin()}
+async function setPinFlow(){
+  const changing=!!getPin();
+  if(changing&&!(await verifyLoop("Enter current PIN",true))){endPin();return}
+  for(;;){
+    const a=await readPin(changing?"Enter new PIN":"Create a 4-digit PIN",true);if(a===null){endPin();return}
+    const b=await readPin("Confirm PIN",true);if(b===null){endPin();return}
+    if(a===b){const salt=Array.from({length:8},()=>Math.floor(Math.random()*256).toString(16).padStart(2,"0")).join("");
+      putPin(salt+"$"+await hashPin(a,salt));endPin();$("pinStat").textContent="PIN saved";setTimeout(pinUi,1800);return}
+    pinNote="PINs didn\u2019t match. Try again."}}
+async function removePinFlow(){
+  if(!getPin())return;
+  if(await verifyLoop("Enter current PIN",true)){putPin("");}
+  endPin()}
+function pinUi(){const on=!!getPin();$("pinStat").textContent=on?"PIN is on":"PIN is off";$("pinSet").textContent=on?"Change PIN":"Set PIN";$("pinRemove").hidden=!on}
+$("pinSet").onclick=setPinFlow;$("pinRemove").onclick=removePinFlow;
+let hiddenAt=0;
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){hiddenAt=Date.now()}
+  else if(getPin()&&hiddenAt&&Date.now()-hiddenAt>30000&&intro.hidden)lockScreen()});
+$("ibtn").onclick=()=>$("ifile").click();
+$("ifile").onchange=async()=>{const f=$("ifile").files[0];if(!f)return;try{setMsg(restore(await f.text()))}catch(e){setMsg("Couldn\u2019t read that file.")}$("ifile").value=""};
+$("ipbtn").onclick=()=>{const t=$("ipaste").value.trim();if(!t){setMsg("Paste the backup text first.");return}setMsg(restore(t));$("ipaste").value=""};
+load();render();pinUi();lockScreen();
+</script>
+</body>
+</html>
